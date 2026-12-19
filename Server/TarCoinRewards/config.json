@@ -1,0 +1,37 @@
+{
+  "achievements": {
+    "Common": 200,
+    "Rare": 500,
+    "Legendary": 1000
+  },
+  "achievementOverrides": {},
+  "tasks": {
+    "common": 200,
+    "rare": 500,
+    "legendary": 1000,
+    "epic": 2000,
+    "ultimate": 5000
+  },
+  "bossesCarryTarCoin": true,
+  "guardChancePercent": 10,
+  "safeChancePercent": 15,
+  "foundTarCoinValue": 50,
+  "surviveRaid": 10,
+  "firstRaidOfDay": 50,
+  "survivalStreaks": {
+    "3": 25,
+    "5": 50,
+    "10": 150
+  },
+  "pmcKill": 3,
+  "pmcKillLimit": 30,
+  "bossKill": 50,
+  "longShot": 15,
+  "longShotLimit": 45,
+  "longShotMeters": 200,
+  "carOrCoopExtract": 15,
+  "dailyTask": 25,
+  "weeklyTask": 100,
+  "everyTenLevels": 100,
+  "maxTraderLoyalty": 200
+}
