@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Reflection;
 using ExpansionStore.Api;
 using SPTarkov.Common.Models.Logging;
@@ -10,6 +11,7 @@ using SPTarkov.Server.Core.Helpers.Items;
 using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
+using SPTarkov.Server.Core.Models.Eft.Match;
 using SPTarkov.Server.Core.Models.Eft.Profile;
 using SPTarkov.Server.Core.Models.Enums;
 using SPTarkov.Server.Core.Models.Spt.Bots;
@@ -55,6 +57,7 @@ public class TarCoinSpawns(
 
     private const string ContentBackportCoin = "69dd0de23dfe95d9e70b5ebb";
 
+    private readonly ConcurrentDictionary<string, bool> _warned = new ConcurrentDictionary<string, bool>();
     private readonly MongoId _coinTpl = new MongoId(StoreItems.TarCoin);
 
     public Task OnLoadAsync(CancellationToken cancellationToken)
@@ -72,6 +75,14 @@ public class TarCoinSpawns(
         ShowWorth();
 
         return Task.CompletedTask;
+    }
+
+    public void WarnOnce(string problem, Exception error)
+    {
+        if (_warned.TryAdd(problem, true))
+        {
+            logger.Warning("[TarCoinRewards] " + problem + ": " + error);
+        }
     }
 
     private void ShowWorth()
@@ -162,11 +173,7 @@ public class TarCoinSpawns(
             items,
             inventory
         );
-        if (result == ItemAddedResult.SUCCESS)
-        {
-            logger.Debug("[TarCoinRewards] gave a TarCoin to " + role);
-        }
-        else
+        if (result != ItemAddedResult.SUCCESS)
         {
             logger.Warning("[TarCoinRewards] couldn't fit a TarCoin on " + role + " (" + result + ")");
         }
@@ -210,11 +217,10 @@ public class TarCoinSpawns(
         coin.ContainerId = container.Template.Id ?? "";
         coin.ItemTpl = _coinTpl;
         list.Add(coin);
-        logger.Debug("[TarCoinRewards] put a TarCoin in safe " + coin.ContainerId);
         return list;
     }
 
-    public void OnRaidEnded(MongoId sessionId, SptProfile fullServerProfile)
+    public void OnRaidEnded(MongoId sessionId, SptProfile fullServerProfile, EndLocalRaidRequestData raid)
     {
         PmcData? pmc = fullServerProfile?.CharacterData?.PmcData;
         if (pmc == null || pmc.Inventory == null || pmc.Inventory.Items == null)
@@ -249,7 +255,7 @@ public class TarCoinSpawns(
             EarningsSetup.ModId,
             (int)value,
             "Found in raid (" + found + " TarCoin" + (found == 1 ? "" : "s") + ")",
-            "found-" + new MongoId()
+            "found-" + (string.IsNullOrEmpty(raid.ServerId) ? new MongoId().ToString() : raid.ServerId)
         );
         if (!given.Ok)
         {
@@ -279,7 +285,10 @@ public class BossTarCoinPatch : AbstractPatch
         {
             TarCoinSpawns.Instance?.OnBotGenerated(botId, botGenerationDetails, botInventory);
         }
-        catch (Exception) { }
+        catch (Exception error)
+        {
+            TarCoinSpawns.Instance?.WarnOnce("couldn't put a TarCoin on a boss or guard", error);
+        }
     }
 }
 
@@ -301,7 +310,10 @@ public class SafeTarCoinPatch : AbstractPatch
                 staticForced = TarCoinSpawns.Instance.AddSafeCoin(staticContainer, staticForced);
             }
         }
-        catch (Exception) { }
+        catch (Exception error)
+        {
+            TarCoinSpawns.Instance?.WarnOnce("couldn't put a TarCoin in a safe", error);
+        }
     }
 }
 
@@ -314,12 +326,15 @@ public class ExtractTarCoinPatch : AbstractPatch
     }
 
     [PatchPostfix]
-    public static void Postfix(MongoId sessionId, SptProfile fullServerProfile)
+    public static void Postfix(MongoId sessionId, SptProfile fullServerProfile, EndLocalRaidRequestData request)
     {
         try
         {
-            TarCoinSpawns.Instance?.OnRaidEnded(sessionId, fullServerProfile);
+            TarCoinSpawns.Instance?.OnRaidEnded(sessionId, fullServerProfile, request);
         }
-        catch (Exception) { }
+        catch (Exception error)
+        {
+            TarCoinSpawns.Instance?.WarnOnce("couldn't turn found coins into TarCoins, they stay with the player", error);
+        }
     }
 }
