@@ -42,7 +42,7 @@ namespace TarCoinRewards.Patches
             }
             catch (Exception error)
             {
-                Plugin.Log.LogWarning("couldn't show the achievement TarCoin message: " + error);
+                Plugin.WarnOnce("couldn't show the achievement TarCoin message", error);
             }
         }
     }
@@ -63,7 +63,7 @@ namespace TarCoinRewards.Patches
             }
             catch (Exception error)
             {
-                Plugin.Log.LogWarning("couldn't show an achievement's TarCoins: " + error);
+                Plugin.WarnOnce("couldn't show an achievement's TarCoins", error);
             }
         }
     }

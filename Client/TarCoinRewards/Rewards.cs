@@ -89,7 +89,7 @@ namespace TarCoinRewards
             }
             catch (Exception error)
             {
-                Plugin.Log.LogWarning("couldn't reach " + ROUTE + ": " + error.Message);
+                Plugin.WarnOnce("couldn't reach " + ROUTE, error);
             }
 
             if (_snapshot == null)

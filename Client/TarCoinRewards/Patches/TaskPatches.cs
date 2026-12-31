@@ -192,7 +192,7 @@ namespace TarCoinRewards.Patches
             }
             catch (Exception error)
             {
-                Plugin.Log.LogWarning("couldn't show the task TarCoin notification: " + error);
+                Plugin.WarnOnce("couldn't show the task TarCoin notification", error);
             }
         }
     }
@@ -225,7 +225,7 @@ namespace TarCoinRewards.Patches
             }
             catch (Exception error)
             {
-                Plugin.Log.LogWarning("couldn't add the TarCoin reward row: " + error);
+                Plugin.WarnOnce("couldn't add the TarCoin reward row", error);
             }
         }
     }
@@ -256,7 +256,7 @@ namespace TarCoinRewards.Patches
             }
             catch (Exception error)
             {
-                Plugin.Log.LogWarning("couldn't add the TarCoin reward row: " + error);
+                Plugin.WarnOnce("couldn't add the TarCoin reward row", error);
             }
         }
     }

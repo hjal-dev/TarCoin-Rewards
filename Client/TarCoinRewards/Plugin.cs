@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
@@ -38,6 +39,16 @@ namespace TarCoinRewards
             Enable(new Patches.TaskCompletedNotificationPatch());
             Enable(new Patches.AchievementUnlockedPatch());
             Enable(new Patches.AchievementRowPatch());
+        }
+
+        private static readonly HashSet<string> _warned = new HashSet<string>();
+
+        public static void WarnOnce(string problem, Exception error)
+        {
+            if (_warned.Add(problem))
+            {
+                Log.LogWarning(problem + ": " + error);
+            }
         }
 
         private static void Enable(ModulePatch patch)

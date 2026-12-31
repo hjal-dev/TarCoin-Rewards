@@ -44,7 +44,10 @@ public class RewardProgress(RewardSettings settings, ISptLogger<RewardProgress> 
         }
         catch (Exception error)
         {
-            logger.Error("[TarCoinRewards] " + path + " unreadable, raid and milestone rewards are paused: " + error.Message);
+            logger.Error(
+                "[TarCoinRewards] a progress file in TarCoinRewards/data is unreadable, that player gets no raid and milestone rewards: "
+                    + error.Message
+            );
             return null;
         }
     }
