@@ -7,7 +7,7 @@ using SPT.Reflection.Patching;
 
 namespace TarCoinRewards
 {
-    [BepInPlugin("com.hj.tarcoinrewards", "TarCoin Rewards", "1.0.0")]
+    [BepInPlugin("com.hj.tarcoinrewards", "TarCoin Rewards", "1.0.1")]
     [BepInDependency("com.hj.expansionstore")]
     [BepInDependency(FIKA_HEADLESS, BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
