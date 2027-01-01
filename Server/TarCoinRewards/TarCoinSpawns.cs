@@ -238,7 +238,7 @@ public class TarCoinSpawns(
                 double count = 1;
                 if (item.Upd != null && item.Upd.StackObjectsCount != null)
                 {
-                    count = item.Upd.StackObjectsCount.Value;
+                    count = Math.Max(1, item.Upd.StackObjectsCount.Value);
                 }
                 found += (long)count;
             }
