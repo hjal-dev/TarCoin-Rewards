@@ -59,7 +59,7 @@ Achievements and tasks you already finished count right away.
 | Epic | 3 | 2 000 |
 | Ultimate | 1 (Collector) | 5 000 |
 
-Daily tasks pay 25 and weekly tasks 100. A task finished with a Task Skip token pays nothing.
+Daily tasks pay 25 and weekly tasks 100. A task finished with a Task Skip token pays nothing. After a prestige you keep your TarCoins, and tasks pay again.
 
 ### TarCoins found in raid
 
