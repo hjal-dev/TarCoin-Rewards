@@ -4,7 +4,7 @@ namespace TarCoinRewards.Server;
 
 public record ModMetadata : IModMetadata
 {
-    public string ModGuid { get; init; } = "com.hj.tarcoinrewards.server";
+    public string ModGuid { get; init; } = "com.hj.tarcoinrewards";
     public string Name { get; init; } = "TarCoin Rewards";
     public string Author { get; init; } = "hj";
     public List<string>? Contributors { get; init; }
